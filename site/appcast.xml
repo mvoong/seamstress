@@ -6,6 +6,15 @@
     <description>Most recent releases of Seamstress for macOS.</description>
     <language>en</language>
     <item>
+      <title>Version 0.2.1</title>
+      <pubDate>Wed, 02 Dec 2026 16:03:32 +0000</pubDate>
+      <sparkle:version>6</sparkle:version>
+      <sparkle:shortVersionString>0.2.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+      <sparkle:releaseNotesLink>https://github.com/mvoong/seamstress/releases/tag/v0.2.1</sparkle:releaseNotesLink>
+      <enclosure url="https://github.com/mvoong/seamstress/releases/download/v0.2.1/Seamstress-0.2.1.dmg" length="3340007" type="application/octet-stream" sparkle:edSignature="l/cDvGBVTbCvdklrr+elxDME5NCn+IXFM0bnzHCM9uxE8LjOGQXT/Gtc0dFO3dQYet1wPzvQ2GLR+SFQyQY4CA=="/>
+    </item>
+    <item>
       <title>Version 0.2.0</title>
       <pubDate>Fri, 27 Nov 2026 05:52:16 +0000</pubDate>
       <sparkle:version>5</sparkle:version>
