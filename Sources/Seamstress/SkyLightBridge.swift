@@ -12,7 +12,7 @@ final class SkyLightBridge {
     static let shared = SkyLightBridge()
 
     private typealias MainConnectionIDFn = @convention(c) () -> Int32
-    private typealias CopyManagedDisplaySpacesFn = @convention(c) (Int32) -> CFArray?
+    private typealias CopyManagedDisplaySpacesFn = @convention(c) (Int32) -> Unmanaged<CFArray>?
     private typealias SetConnectionPropertyFn = @convention(c) (Int32, Int32, CFString, CFTypeRef) -> CGError
     private typealias QueryWindowsFn = @convention(c) (Int32, UnsafeRawPointer, Int32) -> UnsafeRawPointer?
     private typealias CopyWindowsFn = @convention(c) (UnsafeRawPointer) -> UnsafeRawPointer?
@@ -65,7 +65,7 @@ final class SkyLightBridge {
     func activeSpaceIDsByDisplay() -> [String: SpaceID] {
         guard let cidFn = mainConnectionID,
               let copySpaces = copyManagedDisplaySpaces,
-              let raw = copySpaces(cidFn()) as? [[String: Any]] else {
+              let raw = copySpaces(cidFn())?.takeRetainedValue() as? [[String: Any]] else {
             return [:]
         }
         var result: [String: SpaceID] = [:]

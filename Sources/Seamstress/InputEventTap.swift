@@ -357,7 +357,7 @@ final class InputEventTap {
             if let existing = candidate, existing.contains(point) {
                 grabbed = existing
             } else if let directHit = SeamGeometry.hitTestTarget(point: point, seams: seams),
-                      isSeamHitUnoccludedSync?(directHit, point) == true {
+                      autoreleasepool(invoking: { isSeamHitUnoccludedSync?(directHit, point) == true }) {
                 grabbed = directHit
             }
 
@@ -407,7 +407,7 @@ final class InputEventTap {
                !originalFlags.contains(.maskControl),
                (!currentTiledWindowIDs.isEmpty || !currentTiledPIDs.isEmpty),
                let currentFrontmostPID,
-               let top = topWindowAtPointSync?(point),
+               let top = autoreleasepool(invoking: { topWindowAtPointSync?(point) }),
                OptionClickPolicy.shouldStripOptionOnMouseDown(
                    flags: originalFlags,
                    clickedWindowID: top.windowID,
@@ -539,18 +539,20 @@ private func inputEventTapCallback(
     event: CGEvent,
     refcon: UnsafeMutableRawPointer?
 ) -> Unmanaged<CGEvent>? {
-    guard let refcon else { return Unmanaged.passRetained(event) }
+    // CGEventTapCallBack retains ownership of the incoming `event` when returning it
+    // (unchanged or mutated in place); returning `passRetained` leaks every event.
+    guard let refcon else { return Unmanaged.passUnretained(event) }
     let tap = Unmanaged<InputEventTap>.fromOpaque(refcon).takeUnretainedValue()
 
     if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
         if let handle = tap.tapHandle() {
             CGEvent.tapEnable(tap: handle, enable: true)
         }
-        return Unmanaged.passRetained(event)
+        return Unmanaged.passUnretained(event)
     }
 
     if let passthrough = tap.handle(type: type, event: event) {
-        return Unmanaged.passRetained(passthrough)
+        return Unmanaged.passUnretained(passthrough)
     }
     return nil
 }
