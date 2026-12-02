@@ -5,6 +5,12 @@ All notable changes to Seamstress are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.1] - 2026-12-02
+
+### Fixed
+- Fixed a severe `CGEventTap` memory leak where `inputEventTapCallback` returned `Unmanaged.passRetained(event)` instead of `Unmanaged.passUnretained(event)`, over-retaining every passed-through mouse and keyboard event (~2 GB over a day of use) and draining autoreleased WindowServer lookups on the background event-tap thread.
+- Fixed a CoreFoundation leak in `SkyLightBridge.activeSpaceIDsByDisplay()` by typing `CGSCopyManagedDisplaySpaces`/`SLSCopyManagedDisplaySpaces` as returning `Unmanaged<CFArray>?` and consuming the `+1` reference with `takeRetainedValue()`.
+
 ## [0.2.0] - 2026-11-27
 
 ### Added
@@ -53,6 +59,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Sleep/lock/wake layout preservation and Option-click unfocused-window protection.
 - Universal (`arm64` + `x86_64`) signed and notarized DMG release script.
 
+[0.2.1]: https://github.com/mvoong/seamstress/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/mvoong/seamstress/compare/v0.1.3...v0.2.0
 [0.1.3]: https://github.com/mvoong/seamstress/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/mvoong/seamstress/compare/v0.1.1...v0.1.2
